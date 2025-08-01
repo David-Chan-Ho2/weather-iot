@@ -12,11 +12,17 @@ PASSWORD = secrets['PASSWORD']
 THINGSPEAK_API_KEY = secrets['THINGSPEAK_API_KEY']
 THINGSPEAK_URL = 'https://api.thingspeak.com/update'
 
+# Constants
+DELAY = 15
+OLED_X = 0
+OLED_Y1 = 0
+OLED_Y2 = 11
+
 # Pins
-DHT_PIN=17
-LED_PIN=16
-SDA_PIN=2
-SCL_PIN=3
+DHT_PIN = 17
+LED_PIN = 16
+SDA_PIN = 2
+SCL_PIN = 3
 
 # DHT11 setup
 sensor = DHT(DHT_PIN)
@@ -44,16 +50,16 @@ while True:
         print()
         
         oled.clear()
-        oled.text(f"Temp: {temperature}C", 0, 0)
-        oled.text(f"HUM: {humidity}%", 0, 11)
+        oled.text(f"Temp: {temperature}C", OLED_X, OLED_Y1)
+        oled.text(f"HUM: {humidity}%", OLED_X, OLED_Y2)
         oled.show()
  
         send_to_thingspeak(THINGSPEAK_URL,THINGSPEAK_API_KEY,(temperature,humidity))
     except KeyboardInterrupt as e:
         led.off()
         oled.clear()
-        print("Exitting...")
+        print("Exiting...")
     except Exception as e:
         print("Sensor error:", e)
 
-    time.sleep(15)  # ThingSpeak minimum update interval
+    time.sleep(DELAY) 
